@@ -10,7 +10,9 @@ architecture:
 
 lint:
     cargo fmt --all -- --check
-    cargo clippy --locked --workspace --all-targets -- -D warnings
+    # The library takes frame time from its caller. Tests and benchmarks may use host APIs.
+    cargo clippy --locked --workspace --lib -- -D warnings
+    cargo clippy --locked --workspace --all-targets -- -D warnings -A clippy::disallowed_methods -A clippy::disallowed_types
     cargo fallow check --locked --fail-on-issues
     cargo deny --locked check --hide-inclusion-graph
     actionlint

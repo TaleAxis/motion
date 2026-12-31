@@ -31,3 +31,15 @@ max-cognitive = 15
 threshold = 3.0
 production = true
 ignore-imports = true
+
+[[workspace.metadata.fallow.boundaries.sources]]
+rule = "pure-motion"
+paths = ["src"]
+scope = "production"
+deny = [
+    "std::fs",
+    "std::net",
+    "std::process",
+    "std::time::SystemTime::now",
+    "std::time::Instant::now",
+]
