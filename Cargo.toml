@@ -1,0 +1,7 @@
+[package]
+name = "taleaxis-motion"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.100"
+description = "Client-side 3D contacts and pose data for TaleAxis"
+publish = false
