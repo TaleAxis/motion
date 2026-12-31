@@ -31,8 +31,22 @@ taleaxis-motion = { path = "../motion" }
 
 ## Проверки
 
+Понадобятся rustup, mise и Python 3. Версии Rust и инструментов закреплены
+в `rust-toolchain.toml` и `mise.toml`. После проверки конфигурации выполните
+
 ```sh
-cargo fmt --all -- --check
-cargo clippy --locked --all-targets -- -D warnings
-cargo test --locked
+mise trust
+mise install
+mise exec -- just check
 ```
+
+`just architecture` проверяет зависимости через Cargo. Для работы и сборки
+библиотеки разрешена только стандартная библиотека Rust. Проверка учитывает
+опциональные зависимости и зависимости для других платформ. Зависимости
+из `dev-dependencies` разрешены для тестов. Границу пакета проверяет
+[тест метаданных Cargo](tools/test_architecture.py). Fallow измеряет
+сложность и ищет дублирование кода.
+
+`just check` также запускает rustfmt, Clippy, Fallow, cargo-deny, actionlint,
+Zizmor, typos, тесты и сборку документации. Минимальное покрытие строк — 95%.
+В CI тесты дополнительно запускаются на macOS и Windows.
